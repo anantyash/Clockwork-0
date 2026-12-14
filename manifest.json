@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "A minimalist new tab built around countdowns, time, tasks, memories, and notes because every second counts.",
   "permissions": ["storage"],
+  "host_permissions": ["http://*/*", "https://*/*"],
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },

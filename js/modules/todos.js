@@ -5,6 +5,7 @@
 
 import { Storage } from "./storage.js";
 import { showToast } from "./toast.js";
+import { ICONS, createActionButton, createInlineEditor } from "./uiUtils.js";
 
 export function initTodos() {
   const todoForm = document.getElementById("todo-form");
@@ -74,93 +75,35 @@ export function initTodos() {
         li.classList.add("is-editing");
         li.draggable = false;
 
-        // Left: Edit input
         const left = document.createElement("div");
         left.className = "todo-item-left";
 
-        const editInput = document.createElement("input");
-        editInput.type = "text";
-        editInput.className = "todo-edit-input";
-        editInput.value = todo.text;
-        editInput.maxLength = 100;
-        editInput.setAttribute("aria-label", "Edit task text");
+        const { inputEl: editInput, actionsEl: actions } = createInlineEditor({
+          initialValue: todo.text,
+          maxLength: 100,
+          ariaLabel: "Edit task text",
+          onSave: (val) => {
+            const newText = val.trim();
+            if (!newText) {
+              showToast("Task cannot be empty");
+              editInput.focus();
+              return;
+            }
+            todo.text = newText;
+            editingId = null;
+            saveTodos();
+            showToast("Task updated");
+          },
+          onCancel: () => {
+            editingId = null;
+            renderTodos();
+          },
+        });
 
         left.appendChild(editInput);
-
-        // Right: Save & Cancel action buttons
-        const actions = document.createElement("div");
-        actions.className = "todo-actions is-editing-actions";
-
-        const saveBtn = document.createElement("button");
-        saveBtn.className = "todo-action-btn todo-save-btn";
-        saveBtn.title = "Save (Enter)";
-        saveBtn.setAttribute("aria-label", "Save task");
-        saveBtn.innerHTML = `
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-        `;
-
-        const cancelBtn = document.createElement("button");
-        cancelBtn.className = "todo-action-btn todo-cancel-btn";
-        cancelBtn.title = "Cancel (Esc)";
-        cancelBtn.setAttribute("aria-label", "Cancel editing");
-        cancelBtn.innerHTML = `
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        `;
-
-        const handleSave = () => {
-          const newText = editInput.value.trim();
-          if (!newText) {
-            showToast("Task cannot be empty");
-            editInput.focus();
-            return;
-          }
-          todo.text = newText;
-          editingId = null;
-          saveTodos();
-          showToast("Task updated");
-        };
-
-        const handleCancel = () => {
-          editingId = null;
-          renderTodos();
-        };
-
-        editInput.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            handleSave();
-          } else if (e.key === "Escape") {
-            e.preventDefault();
-            handleCancel();
-          }
-        });
-
-        saveBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          handleSave();
-        });
-
-        cancelBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          handleCancel();
-        });
-
-        actions.appendChild(saveBtn);
-        actions.appendChild(cancelBtn);
-
         li.appendChild(left);
         li.appendChild(actions);
         todoList.appendChild(li);
-
-        requestAnimationFrame(() => {
-          editInput.focus();
-          editInput.select();
-        });
         return;
       }
 
@@ -175,16 +118,7 @@ export function initTodos() {
       dragHandle.className = "todo-drag-handle";
       dragHandle.title = "Drag up or down to reorder";
       dragHandle.setAttribute("aria-label", "Drag up or down to reorder");
-      dragHandle.innerHTML = `
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-          <circle cx="9" cy="6" r="1.5" />
-          <circle cx="15" cy="6" r="1.5" />
-          <circle cx="9" cy="12" r="1.5" />
-          <circle cx="15" cy="12" r="1.5" />
-          <circle cx="9" cy="18" r="1.5" />
-          <circle cx="15" cy="18" r="1.5" />
-        </svg>
-      `;
+      dragHandle.innerHTML = ICONS.dragHandle;
 
       const checkbox = document.createElement("button");
       checkbox.className = "todo-checkbox";
@@ -220,39 +154,27 @@ export function initTodos() {
       const actions = document.createElement("div");
       actions.className = "todo-actions";
 
-      const editBtn = document.createElement("button");
-      editBtn.className = "todo-action-btn todo-edit-btn";
-      editBtn.title = "Edit Task";
-      editBtn.setAttribute("aria-label", "Edit Task");
-      editBtn.innerHTML = `
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
-          <path d="m15 5 4 4"/>
-        </svg>
-      `;
-
-      editBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        editingId = todo.id;
-        renderTodos();
+      const editBtn = createActionButton({
+        className: "todo-edit-btn",
+        title: "Edit Task",
+        ariaLabel: "Edit Task",
+        iconHtml: ICONS.edit,
+        onClick: () => {
+          editingId = todo.id;
+          renderTodos();
+        },
       });
 
-      const deleteBtn = document.createElement("button");
-      deleteBtn.className = "todo-action-btn todo-delete-btn";
-      deleteBtn.title = "Delete Task";
-      deleteBtn.setAttribute("aria-label", "Delete Task");
-      deleteBtn.innerHTML = `
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      `;
-
-      deleteBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        todos = todos.filter((t) => t.id !== todo.id);
-        if (editingId === todo.id) editingId = null;
-        saveTodos();
+      const deleteBtn = createActionButton({
+        className: "todo-delete-btn",
+        title: "Delete Task",
+        ariaLabel: "Delete Task",
+        iconHtml: ICONS.delete,
+        onClick: () => {
+          todos = todos.filter((t) => t.id !== todo.id);
+          if (editingId === todo.id) editingId = null;
+          saveTodos();
+        },
       });
 
       actions.appendChild(editBtn);

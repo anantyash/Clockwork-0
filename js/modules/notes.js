@@ -1,6 +1,7 @@
 /**
- * Notes Scratchpad Widget Module
- * Handles auto-saving scratchpad with live word/char counters, clipboard copy, and clear action.
+ * Notes Scratchpad & Card Tab Switcher Module
+ * Handles auto-saving scratchpad with live word/char counters, clipboard copy, clear action,
+ * and switching Card 3 between Notes and Bookmarks tabs.
  */
 
 import { Storage } from "./storage.js";
@@ -13,7 +14,41 @@ export function initNotes() {
   const copyBtn = document.getElementById("notes-copy-btn");
   const clearBtn = document.getElementById("notes-clear-btn");
 
+  const tabBtns = document.querySelectorAll("[data-notes-tab]");
+  const notesPanel = document.getElementById("notes-tab-panel");
+  const bookmarksPanel = document.getElementById("bookmarks-tab-panel");
+  const notesActions = document.getElementById("notes-actions-group");
+  const bmActions = document.getElementById("bm-actions-group");
+  const bmCountBadge = document.getElementById("bm-count-badge");
+
   let debounceTimer = null;
+
+  function setActiveCardTab(tabName, persist = true) {
+    const isBookmarks = tabName === "bookmarks";
+    tabBtns.forEach((btn) => {
+      const isActive = btn.dataset.notesTab === tabName;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    });
+
+    notesPanel?.classList.toggle("active", !isBookmarks);
+    bookmarksPanel?.classList.toggle("active", isBookmarks);
+
+    if (notesActions) notesActions.style.display = isBookmarks ? "none" : "flex";
+    if (bmActions) bmActions.style.display = isBookmarks ? "flex" : "none";
+    if (saveStatus) saveStatus.style.display = isBookmarks ? "none" : "inline";
+    if (bmCountBadge) bmCountBadge.style.display = isBookmarks ? "inline-flex" : "none";
+
+    if (persist) {
+      Storage.set({ notesCardTab: tabName });
+    }
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setActiveCardTab(btn.dataset.notesTab);
+    });
+  });
 
   function updateStats(text) {
     const chars = text.length;
@@ -21,10 +56,13 @@ export function initNotes() {
     stats.textContent = `${words} word${words === 1 ? "" : "s"} · ${chars} char${chars === 1 ? "" : "s"}`;
   }
 
-  Storage.get("quickNotes").then((data) => {
+  Storage.get(["quickNotes", "notesCardTab"]).then((data) => {
     if (data.quickNotes !== undefined) {
       textarea.value = data.quickNotes;
       updateStats(data.quickNotes);
+    }
+    if (data.notesCardTab === "bookmarks" || data.notesCardTab === "notes") {
+      setActiveCardTab(data.notesCardTab, false);
     }
   });
 

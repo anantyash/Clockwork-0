@@ -517,30 +517,68 @@
           </div>
         </section>
 
-        <!-- CARD 3: NOTES -->
+        <!-- CARD 3: NOTES & BOOKMARKS -->
         <section class="glass-card notes-card" id="card-notes">
           <div class="card-header">
-            <div class="card-title">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
+            <div class="card-title card-header-tabs" role="tablist">
+              <button
+                type="button"
+                class="card-tab-btn active"
+                data-notes-tab="notes"
+                role="tab"
+                aria-selected="true"
               >
-                <path
-                  d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
-                />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" x2="8" y1="13" y2="13" />
-                <line x1="16" x2="8" y1="17" y2="17" />
-                <line x1="10" x2="8" y1="9" y2="9" />
-              </svg>
-              <span>Notes</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+                  />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" x2="8" y1="13" y2="13" />
+                  <line x1="16" x2="8" y1="17" y2="17" />
+                  <line x1="10" x2="8" y1="9" y2="9" />
+                </svg>
+                <span>Notes</span>
+              </button>
+              <button
+                type="button"
+                class="card-tab-btn"
+                data-notes-tab="bookmarks"
+                role="tab"
+                aria-selected="false"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"
+                  />
+                </svg>
+                <span>Bookmarks</span>
+              </button>
               <span class="save-indicator" id="notes-save-status">Saved</span>
+              <span
+                class="badge"
+                id="bm-count-badge"
+                style="display: none"
+              >0</span>
             </div>
-            <div class="notes-actions">
+            <div class="notes-actions" id="notes-actions-group">
               <button
                 class="card-action-btn"
                 id="notes-copy-btn"
@@ -579,15 +617,87 @@
                 </svg>
               </button>
             </div>
+            <div
+              class="notes-actions"
+              id="bm-actions-group"
+              style="display: none"
+            >
+              <button
+                type="button"
+                class="bm-new-group-btn"
+                id="bm-new-group-btn"
+                title="Create New Bookmark Group"
+              >
+                + Group
+              </button>
+            </div>
           </div>
-          <div class="notes-body">
-            <textarea
-              id="notes-textarea"
-              placeholder="Jot down quick thoughts, links, code snippets... (auto-saved)"
-            ></textarea>
+
+          <!-- TAB PANEL 1: NOTES -->
+          <div class="card-tab-panel active" id="notes-tab-panel">
+            <div class="notes-body">
+              <textarea
+                id="notes-textarea"
+                placeholder="Jot down quick thoughts, links, code snippets... (auto-saved)"
+              ></textarea>
+            </div>
+            <div class="notes-footer">
+              <span id="notes-stats">0 words · 0 chars</span>
+            </div>
           </div>
-          <div class="notes-footer">
-            <span id="notes-stats">0 words · 0 chars</span>
+
+          <!-- TAB PANEL 2: BOOKMARKS -->
+          <div class="card-tab-panel" id="bookmarks-tab-panel">
+            <form class="todo-input-form bm-input-form" id="bm-form">
+              <input
+                type="text"
+                id="bm-url-input"
+                placeholder="Paste URL & press Enter..."
+                autocomplete="off"
+              />
+              <select
+                id="bm-group-select"
+                class="bm-group-select"
+                title="Select target group (optional)"
+                aria-label="Target bookmark group"
+                style="display: none"
+              ></select>
+              <button type="submit" class="todo-add-btn" title="Add Bookmark">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </form>
+
+            <div
+              class="bm-new-group-row"
+              id="bm-new-group-row"
+              style="display: none"
+            ></div>
+
+            <div class="todo-list-wrap bm-list-wrap">
+              <div
+                class="bm-groups-container"
+                id="bm-groups-container"
+                style="display: none"
+              >
+                <!-- Populated by JS when user creates groups -->
+              </div>
+              <ul class="todo-list bm-ungrouped-list" id="bm-ungrouped-list">
+                <!-- Populated by JS -->
+              </ul>
+              <div class="empty-state bm-empty-hint" id="bm-empty">
+                Paste any URL above to save it with its page title!
+              </div>
+            </div>
           </div>
         </section>
       </main>
@@ -769,6 +879,38 @@
           </button>
           <button class="btn btn-secondary" id="sw-laps-modal-done">
             Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: REMOVE BOOKMARK GROUP -->
+    <div class="modal-backdrop" id="bm-delete-group-modal">
+      <div class="modal-dialog bm-delete-dialog">
+        <div class="modal-header">
+          <h3>Remove Bookmark Group</h3>
+          <button class="modal-close-btn" id="bm-del-modal-close">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="bm-modal-desc" id="bm-del-modal-msg">
+            What would you like to do with this group?
+          </p>
+        </div>
+        <div class="modal-footer bm-del-modal-footer">
+          <button
+            class="btn btn-secondary"
+            id="bm-del-modal-cancel"
+            style="margin-right: auto"
+          >
+            Cancel
+          </button>
+          <button class="btn btn-primary" id="bm-del-modal-ungroup">
+            Ungroup Links
+          </button>
+          <button class="btn btn-danger" id="bm-del-modal-delete-all">
+            Delete Whole Group
           </button>
         </div>
       </div>

@@ -6,6 +6,7 @@
 import { Storage } from "./storage.js";
 import { showToast } from "./toast.js";
 import { DEFAULT_FAVS } from "../constants.js";
+import { createFaviconElement } from "./uiUtils.js";
 
 export function initFavicons() {
   const faviconsList = document.getElementById("favicons-list");
@@ -18,15 +19,6 @@ export function initFavicons() {
 
   let currentFavs = [...DEFAULT_FAVS];
 
-  function extractDomain(url) {
-    try {
-      const parsed = new URL(url.startsWith("http") ? url : `https://${url}`);
-      return parsed.hostname;
-    } catch {
-      return "";
-    }
-  }
-
   function renderFavicons() {
     faviconsList.innerHTML = "";
     currentFavs.forEach((fav) => {
@@ -34,24 +26,7 @@ export function initFavicons() {
       a.className = "favicon-item";
       a.href = fav.url.startsWith("http") ? fav.url : `https://${fav.url}`;
       a.setAttribute("data-title", fav.title || "Shortcut");
-
-      const domain = extractDomain(fav.url);
-      const img = document.createElement("img");
-      img.src = `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
-      img.alt = fav.title;
-
-      // Fallback letter if image fails to load
-      img.onerror = () => {
-        img.style.display = "none";
-        const fallback = document.createElement("span");
-        fallback.className = "fav-fallback-letter";
-        fallback.textContent = (fav.title || domain || "•")
-          .charAt(0)
-          .toUpperCase();
-        a.appendChild(fallback);
-      };
-
-      a.appendChild(img);
+      a.appendChild(createFaviconElement(fav.url, fav.title));
       faviconsList.appendChild(a);
     });
   }

@@ -930,7 +930,10 @@ body {
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  transition: background var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    opacity var(--transition-fast);
   animation: slideIn 0.2s ease;
   position: relative;
   user-select: none;
@@ -1189,6 +1192,501 @@ body {
   font-size: 10.5px;
   color: var(--text-muted);
   flex-shrink: 0;
+}
+
+/* ==========================================================================
+   CARD 3: SWITCHABLE NOTES & BOOKMARKS TAB
+   ========================================================================== */
+
+.card-tab-panel {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.card-tab-panel.active {
+  display: flex;
+  animation: fadeIn 0.2s ease;
+}
+
+.card-header-tabs {
+  gap: 6px;
+}
+
+.card-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 7px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transform-origin: left center;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    font-size 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-tab-btn svg {
+  width: 13px;
+  height: 13px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition:
+    color var(--transition-fast),
+    width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform var(--transition-fast);
+}
+
+.card-tab-btn:not(.active):hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border-subtle);
+  transform: translateY(-1px);
+}
+
+.card-tab-btn:not(.active):hover svg {
+  color: var(--accent-indigo);
+  transform: scale(1.06);
+}
+
+.card-tab-btn.active {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  padding: 3px 6px 3px 2px;
+  cursor: default;
+}
+
+.card-tab-btn.active svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-indigo);
+  filter: drop-shadow(0 0 6px rgba(99, 241, 120, 0.25));
+}
+
+.bm-new-group-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: var(--radius-full);
+  color: var(--accent-indigo);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.bm-new-group-btn:hover {
+  background: rgba(99, 102, 241, 0.22);
+  border-color: var(--accent-indigo);
+}
+
+.bm-input-form {
+  gap: 6px;
+}
+
+.bm-input-form input {
+  min-width: 0;
+}
+
+.bm-group-select,
+.bm-inline-group-select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  padding: 4px 6px;
+  max-width: 105px;
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.bm-group-select:hover,
+.bm-group-select:focus,
+.bm-inline-group-select:hover,
+.bm-inline-group-select:focus {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.bm-group-select option,
+.bm-inline-group-select option {
+  background: #11141c;
+  color: var(--text-primary);
+}
+
+.bm-new-group-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  background: rgba(99, 102, 241, 0.06);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.bm-groups-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.bm-group {
+  flex: 1 1 100%;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 6px;
+  transition: var(--transition-fast);
+}
+
+.bm-group.is-grid-2x2 {
+  flex: 1 1 calc(50% - 4px);
+}
+
+.bm-group.drag-over-group {
+  border-color: var(--accent-indigo);
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.bm-ungrouped-list {
+  gap: 6px;
+  min-height: 8px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.bm-ungrouped-list.drag-over-ungrouped {
+  background: rgba(99, 102, 241, 0.06);
+  outline: 1px dashed var(--accent-indigo);
+}
+
+.bm-ungroup-dropzone {
+  list-style: none;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 7px 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+}
+
+/* Smart Favicon-Only Grid inside Groups (> 2 items: 2x2 or 4x4+) */
+.bm-favicon-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--bm-cols, 2), minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.bm-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+  user-select: none;
+  cursor: grab;
+}
+
+.bm-group.is-grid-4x4 .bm-tile {
+  height: 36px;
+}
+
+.bm-tile:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+.bm-tile.dragging {
+  opacity: 0.35;
+  border: 1px dashed var(--accent-indigo);
+  transform: scale(0.95);
+}
+
+.bm-tile.drag-over-top {
+  border-top: 1px solid var(--border-subtle) !important;
+  border-left: 2px solid var(--accent-indigo) !important;
+}
+
+.bm-tile.drag-over-bottom {
+  border-bottom: 1px solid var(--border-subtle) !important;
+  border-right: 2px solid var(--accent-indigo) !important;
+}
+
+.bm-tile-link {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.bm-tile-favicon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: transparent;
+}
+
+.bm-tile-favicon img {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  transition: transform var(--transition-fast);
+}
+
+.bm-tile:hover .bm-tile-favicon img {
+  transform: scale(1.12);
+}
+
+.bm-tile-del {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border-radius: 4px;
+  opacity: 0;
+  background: rgba(11, 13, 18, 0.85);
+}
+
+.bm-tile-del svg {
+  width: 10px;
+  height: 10px;
+}
+
+.bm-tile:hover .bm-tile-del {
+  opacity: 0.85;
+}
+
+.bm-tile-del:hover {
+  opacity: 1 !important;
+}
+
+/* Floating Tooltip for Grouped Favicons */
+.bm-floating-tooltip {
+  position: fixed;
+  z-index: 500;
+  pointer-events: none;
+  background: rgba(18, 21, 30, 0.96);
+  border: 1px solid var(--border-hover);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 6px;
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(3px);
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease;
+}
+
+.bm-floating-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bm-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition-fast);
+}
+
+.bm-group-header:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.bm-group-header.is-editing {
+  cursor: default;
+  background: transparent;
+}
+
+.bm-group-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.bm-group-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.bm-group.collapsed .bm-group-chevron {
+  transform: rotate(-90deg);
+}
+
+.bm-group-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bm-group-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.bm-group-header:hover .bm-group-actions .todo-action-btn {
+  opacity: 1;
+}
+
+.bm-list {
+  margin-top: 6px;
+  gap: 5px;
+}
+
+.bm-group-empty {
+  list-style: none;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 8px 6px;
+  border: 1px dashed rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-sm);
+}
+
+.bm-item {
+  padding: 6px 8px;
+}
+
+.bm-item-left {
+  gap: 7px;
+}
+
+.bm-favicon {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.bm-favicon img {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  object-fit: contain;
+}
+
+.bm-favicon .fav-fallback-letter {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-indigo);
+}
+
+.bm-link {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  text-decoration: none;
+  gap: 1px;
+}
+
+.bm-link-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: var(--transition-fast);
+}
+
+.bm-link:hover .bm-link-title {
+  color: var(--accent-indigo);
+}
+
+.bm-link-title.is-fetching {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* .bm-link-domain {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+} */
+
+.bm-empty-hint {
+  height: auto;
+  padding: 18px 12px;
+}
+
+.bm-delete-dialog {
+  max-width: 440px;
+}
+
+.bm-modal-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.bm-del-modal-footer {
+  flex-wrap: wrap;
 }
 
 /* ==========================================================================

@@ -9,6 +9,7 @@ import { initFavicons } from "./modules/favicons.js";
 import { initCalendar } from "./modules/calendar.js";
 import { initTodos } from "./modules/todos.js";
 import { initNotes } from "./modules/notes.js";
+import { initBookmarks } from "./modules/bookmarks.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   initClockAndCountdown();
@@ -17,4 +18,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initCalendar();
   initTodos();
   initNotes();
+  initBookmarks();
 });

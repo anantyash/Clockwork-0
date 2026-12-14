@@ -48,11 +48,17 @@
 - Quick filters: **All**, **Active**, and **Done**.
 - Hover-to-delete functionality.
 
-### 5. 📝 Auto-Saving Notes Scratchpad
+### 5. 📝 Switchable Notes & Bookmarks Card
 
-- Instant debounced auto-save on every keystroke with a live status indicator (`Saved` / `Saving...`).
-- Real-time **Word Count** and **Character Count** tracker.
-- **Copy to Clipboard** button with toast feedback and **Clear Notes** button.
+- **Tab Switcher**: Toggle cleanly between **Notes** and **Bookmarks** right inside the card header (remembers your last active tab).
+- **Auto-Saving Notes Scratchpad**:
+  - Instant debounced auto-save on every keystroke with a live status indicator (`Saved` / `Saving...`).
+  - Real-time **Word Count** and **Character Count** tracker.
+  - **Copy to Clipboard** button with toast feedback and **Clear Notes** button.
+- **Bookmarks & Smart Grouping**:
+  - Paste any URL link (with automatic `https://` normalization) to save it with its respective fetched **page SEO title** (`<title>`, with Open Graph fallback) and site favicon — ungrouped by default.
+  - **On-Demand Editable Groups**: Create groups only when you want via `+ Group`, **rename groups inline** via the edit button or double-clicking, and drag bookmarks into or out of groups anytime.
+  - **Adaptive Favicon Grid**: Groups with 1–2 links show full title rows; groups with **more than 2 links** automatically switch to a compact **favicon-only grid** (`2×2` for 3–4 links, `4×4`+ for 5+ links) with floating hover tooltips showing the respective page title.
 
 ### 6. 🎨 Design & Performance
 
@@ -81,7 +87,9 @@ Personal Extsn/
 │       ├── calendarMemoryStore.js # Persistent calendar memory store
 │       ├── calendarModal.js #  Memory creation & management modal
 │       ├── todos.js         # Todo management & filters
-│       ├── notes.js         # Auto-saving scratchpad
+│       ├── notes.js         # Auto-saving scratchpad & card tab switcher
+│       ├── bookmarks.js     # URL bookmark manager with SEO title fetch & groups
+│       ├── uiUtils.js       # Shared URL, favicon, SEO fetch & inline-editor helpers
 │       ├── storage.js       # Local storage abstraction
 │       └── toast.js         # Toast notification utility
 └── README.md
